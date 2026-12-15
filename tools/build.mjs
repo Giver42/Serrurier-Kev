@@ -62,6 +62,9 @@ body.body{font-family:"Inter",sans-serif}
 /* Fond gris très clair : marque le passage de « 5 raisons » (blanc) à « Nos services » */
 .services-section{background-color:#f3f5f9}
 .w-slide{transition:transform .5s ease}
+/* Puces de l'étape 1 (« Appel gratuit ») */
+.work-list{margin:0;padding-left:20px}
+.work-list li{margin-bottom:4px}
 `;
 
 const fontFaces = `
