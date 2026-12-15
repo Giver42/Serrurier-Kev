@@ -53,6 +53,8 @@ const [purged] = await new PurgeCSS().purge({
 const extraCss = `
 body.body{font-family:"Inter",sans-serif}
 ._40px-icon{object-fit:contain}
+/* Note Google (widget grwapi) dans le hero : place réservée, le widget arrive après l'affichage sans rien décaler (CLS) */
+.trustpilot-hero-div{height:72px;contain:layout;overflow:visible}
 .w-slide{transition:transform .5s ease}
 `;
 
