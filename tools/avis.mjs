@@ -24,7 +24,7 @@ import { fileURLToPath } from 'node:url';
 
 const WIDGET_ID = '857a1d72-cb51-4b70-b9e1-afdf95f3f786';
 const API_URL = `https://api.featurable.com/v1/widgets/${WIDGET_ID}`;
-const NB_AVIS_AFFICHES = 12;
+const NB_AVIS_AFFICHES = 24;
 const NOTE_MIN_AFFICHEE = 4; // même réglage que l'ancien widget (4 et 5 étoiles)
 const MAX_OCTETS_REPONSE = 2_000_000;
 
