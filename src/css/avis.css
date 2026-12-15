@@ -18,9 +18,11 @@
 .gr-sum-link{font-size:13px;color:#1a0dab;text-decoration:underline;padding:6px 0}
 .gr-sum-info{margin:0;font-size:12px;line-height:1.4;color:#5f6368}
 
-/* Carrousel : défilement natif au doigt, flèches à partir de 760 px */
+/* Carrousel : défilement natif au doigt, flèches à partir de 760 px.
+   Pas de scroll-behavior:smooth ici : le calage initial animé compterait comme un défilement
+   et Chrome arrêterait de mesurer le LCP. Le défilement doux est fait par le JS des flèches. */
 .gr-carousel{position:relative;min-width:0}
-.gr-track{display:flex;gap:14px;margin:0;padding:2px 2px 6px;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
+.gr-track{display:flex;gap:14px;margin:0;padding:2px 2px 6px;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:2px;scrollbar-width:none;overscroll-behavior-x:contain}
 .gr-track::-webkit-scrollbar{display:none}
 .gr-track:focus-visible{outline:2px solid #1a73e8;outline-offset:2px;border-radius:14px}
 .gr-card{flex:0 0 auto;width:min(340px,87%);scroll-snap-align:start;display:flex;flex-direction:column;padding:16px 18px;background:#f5f5f5;border:1px solid #e8e1da;border-radius:14px;color:#3c4043}

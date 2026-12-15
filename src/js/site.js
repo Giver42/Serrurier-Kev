@@ -42,51 +42,57 @@
   });
 
   // ----- Avis Google (écrits en dur dans la page) -----
-  // Date relative recalculée à l'affichage (même calcul que tools/avis.mjs).
-  function ilYa(iso) {
-    var j = Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / 864e5));
-    if (j < 1) return "aujourd'hui";
-    if (j < 2) return 'hier';
-    if (j < 7) return 'il y a ' + j + ' jours';
-    if (j < 14) return 'il y a une semaine';
-    if (j < 30) return 'il y a ' + Math.floor(j / 7) + ' semaines';
-    if (j < 60) return 'il y a un mois';
-    if (j < 365) return 'il y a ' + Math.floor(j / 30) + ' mois';
-    if (j < 730) return 'il y a un an';
-    return 'il y a ' + Math.floor(j / 365) + ' ans';
-  }
-  document.querySelectorAll('.gr-date').forEach(function (t) {
-    var d = t.getAttribute('datetime');
-    if (d && !isNaN(Date.parse(d))) t.textContent = ilYa(d + 'T12:00:00Z');
-  });
-  // "Voir plus" : affiché seulement si le texte dépasse 3 lignes (sa place est déjà réservée).
-  document.querySelectorAll('.gr-more').forEach(function (btn) {
-    var text = document.getElementById(btn.getAttribute('aria-controls'));
-    if (!text) return;
-    if (text.scrollHeight > text.clientHeight + 1) btn.classList.add('gr-on');
-    btn.addEventListener('click', function () {
-      var open = text.classList.toggle('gr-open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      btn.textContent = open ? 'Voir moins' : 'Voir plus';
+  // Lancé après le chargement, quand le navigateur est libre : rien ici ne doit retarder
+  // l'affichage (la place du bouton "Voir plus" est déjà réservée, donc aucun décalage).
+  function initAvis() {
+    // Date relative recalculée à l'affichage (même calcul que tools/avis.mjs).
+    function ilYa(iso) {
+      var j = Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / 864e5));
+      if (j < 1) return "aujourd'hui";
+      if (j < 2) return 'hier';
+      if (j < 7) return 'il y a ' + j + ' jours';
+      if (j < 14) return 'il y a une semaine';
+      if (j < 30) return 'il y a ' + Math.floor(j / 7) + ' semaines';
+      if (j < 60) return 'il y a un mois';
+      if (j < 365) return 'il y a ' + Math.floor(j / 30) + ' mois';
+      if (j < 730) return 'il y a un an';
+      return 'il y a ' + Math.floor(j / 365) + ' ans';
+    }
+    document.querySelectorAll('.gr-date').forEach(function (t) {
+      var d = t.getAttribute('datetime');
+      if (d && !isNaN(Date.parse(d))) t.textContent = ilYa(d + 'T12:00:00Z');
     });
-  });
-  // Flèches du carrousel (ordinateur) ; sur mobile, défilement au doigt.
-  document.querySelectorAll('.gr-carousel').forEach(function (c) {
-    var track = c.querySelector('.gr-track');
-    var prev = c.querySelector('.gr-prev');
-    var next = c.querySelector('.gr-next');
-    function update() {
-      prev.disabled = track.scrollLeft < 4;
-      next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
-    }
-    function go(dir) {
-      var card = track.querySelector('.gr-card');
-      var step = card ? card.getBoundingClientRect().width + 16 : 300;
-      track.scrollBy({ left: dir * step * Math.max(1, Math.floor(track.clientWidth / step)), behavior: 'smooth' });
-    }
-    prev.addEventListener('click', function () { go(-1); });
-    next.addEventListener('click', function () { go(1); });
-    track.addEventListener('scroll', update, { passive: true });
-    update();
-  });
+    // "Voir plus" : affiché seulement si le texte dépasse 3 lignes (sa place est déjà réservée).
+    document.querySelectorAll('.gr-more').forEach(function (btn) {
+      var text = document.getElementById(btn.getAttribute('aria-controls'));
+      if (!text) return;
+      if (text.scrollHeight > text.clientHeight + 1) btn.classList.add('gr-on');
+      btn.addEventListener('click', function () {
+        var open = text.classList.toggle('gr-open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.textContent = open ? 'Voir moins' : 'Voir plus';
+      });
+    });
+    // Flèches du carrousel (ordinateur) ; sur mobile, défilement au doigt.
+    document.querySelectorAll('.gr-carousel').forEach(function (c) {
+      var track = c.querySelector('.gr-track');
+      var prev = c.querySelector('.gr-prev');
+      var next = c.querySelector('.gr-next');
+      function update() {
+        prev.disabled = track.scrollLeft < 4;
+        next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
+      }
+      function go(dir) {
+        var card = track.querySelector('.gr-card');
+        var step = card ? card.getBoundingClientRect().width + 16 : 300;
+        track.scrollBy({ left: dir * step * Math.max(1, Math.floor(track.clientWidth / step)), behavior: 'smooth' });
+      }
+      prev.addEventListener('click', function () { go(-1); });
+      next.addEventListener('click', function () { go(1); });
+      track.addEventListener('scroll', update, { passive: true });
+      update();
+    });
+  }
+  var idle = function () { ('requestIdleCallback' in window) ? requestIdleCallback(initAvis, { timeout: 2000 }) : setTimeout(initAvis, 200); };
+  if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle);
 })();
