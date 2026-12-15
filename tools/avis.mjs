@@ -177,6 +177,19 @@ function couleurAvatar(nom) {
 
 // Pas de lien sortant sur la page (choix de K) : placeId est gardé pour une éventuelle FAQ.
 
+// Bloc récapitulatif (nom, grandes étoiles, "5 étoiles sur X avis", logo Google).
+// Retiré de la page à la demande de K (2026-12-15) mais conservé pour une réutilisation :
+// passer AFFICHER_RESUME à true pour le réafficher (son CSS est toujours dans src/css/avis.css).
+const AFFICHER_RESUME = false;
+export function renderResume(d) {
+  return `<div class="gr-sum">
+<div class="gr-sum-name">KPS Pose Serrurier</div>
+${etoiles(d.note, `Note moyenne : ${noteFr(d.note)} sur 5`, 'gr-stars gr-stars-lg')}
+<p class="gr-sum-text">${noteCourte(d.note)} étoiles sur <strong>${d.total} avis</strong></p>
+${LOGO_GOOGLE}
+</div>`;
+}
+
 // Remplace les repères de src/index.html par le contenu généré.
 export function renderAvis(html, d, now = Date.now()) {
   const cartes = d.avis
@@ -193,12 +206,7 @@ export function renderAvis(html, d, now = Date.now()) {
 
   const section = `${SYMBOLE_G}
 <div class="gr">
-<div class="gr-sum">
-<div class="gr-sum-name">KPS Pose Serrurier</div>
-${etoiles(d.note, `Note moyenne : ${noteFr(d.note)} sur 5`, 'gr-stars gr-stars-lg')}
-<p class="gr-sum-text">${noteCourte(d.note)} étoiles sur <strong>${d.total} avis</strong></p>
-${LOGO_GOOGLE}
-</div>
+${AFFICHER_RESUME ? renderResume(d) : ''}
 <div class="gr-carousel">
 <button class="gr-nav gr-prev" type="button" aria-label="Avis précédents" disabled><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
 <ul class="gr-track" tabindex="0" aria-label="Avis Google de KPS Pose Serrurier">
