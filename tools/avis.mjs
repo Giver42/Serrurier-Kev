@@ -218,7 +218,8 @@ ${cartes}
 
   const hero = `<a class="gr-hero" href="#Avis">${logoG}<span class="gr-hero-note">${noteFr(d.note)}</span>${etoiles(d.note, `Note Google : ${noteFr(d.note)} sur 5`)}<span class="gr-hero-count">${d.total} avis Google</span></a>`;
 
-  for (const marker of ['<!-- BUILD:AVIS -->', '<!-- BUILD:AVIS_HERO -->', '{{AVIS_NOTE}}', '{{AVIS_TOTAL}}']) {
+  // {{AVIS_NOTE}} et {{AVIS_TOTAL}} sont facultatifs : utilisables dans n'importe quel texte de src/index.html.
+  for (const marker of ['<!-- BUILD:AVIS -->', '<!-- BUILD:AVIS_HERO -->']) {
     if (!html.includes(marker)) throw new Error(`Repère ${marker} manquant dans src/index.html`);
   }
   return html
