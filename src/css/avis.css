@@ -15,8 +15,7 @@
 .gr-sum-rate{display:flex;align-items:center;gap:8px}
 .gr-sum-note{font-size:22px;font-weight:400;color:#202124}
 .gr-sum-count{font-size:13px;color:#5f6368}
-.gr-sum-link{font-size:13px;color:#1a0dab;text-decoration:underline;padding:6px 0}
-.gr-sum-info{margin:0;font-size:12px;line-height:1.4;color:#5f6368}
+.gr-sum-info{margin:4px 0 0;font-size:12px;line-height:1.4;color:#5f6368}
 
 /* Carrousel : défilement natif au doigt, flèches à partir de 760 px.
    Pas de scroll-behavior:smooth ici : le calage initial animé compterait comme un défilement
