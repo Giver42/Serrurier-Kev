@@ -1,0 +1,62 @@
+/* Avis Google écrits en dur (section #Avis + note du hero). Rendu fidèle à Google Reviews.
+   Polices système uniquement : Roboto est native sur Android, Arial/Helvetica ailleurs. */
+.gr{--gr-font:Roboto,"Helvetica Neue",Arial,sans-serif;display:flex;flex-direction:column;gap:16px;width:100%;font-family:var(--gr-font);text-align:left}
+.gr-g{flex:0 0 auto;display:block}
+
+/* Étoiles : 5 étoiles grises, recouvertes par 5 étoiles jaunes coupées à la note */
+.gr-stars{position:relative;display:inline-block;width:72px;height:14px;flex:0 0 auto;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 14'%3E%3Cg fill='%23dadce0'%3E%3Cpath id='s' d='M7 .5l1.9 4.3 4.6.4-3.5 3 1 4.6L7 10.4 3 12.8l1-4.6-3.5-3 4.6-.4z'/%3E%3Cuse href='%23s' x='14.5'/%3E%3Cuse href='%23s' x='29'/%3E%3Cuse href='%23s' x='43.5'/%3E%3Cuse href='%23s' x='58'/%3E%3C/g%3E%3C/svg%3E") 0 0/72px 14px no-repeat}
+.gr-stars>span{position:absolute;inset:0 auto 0 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 14'%3E%3Cg fill='%23F9B400'%3E%3Cpath id='s' d='M7 .5l1.9 4.3 4.6.4-3.5 3 1 4.6L7 10.4 3 12.8l1-4.6-3.5-3 4.6-.4z'/%3E%3Cuse href='%23s' x='14.5'/%3E%3Cuse href='%23s' x='29'/%3E%3Cuse href='%23s' x='43.5'/%3E%3Cuse href='%23s' x='58'/%3E%3C/g%3E%3C/svg%3E") 0 0/72px 14px no-repeat}
+.gr-w50{width:100%}.gr-w45{width:90%}.gr-w40{width:80%}.gr-w35{width:70%}.gr-w30{width:60%}.gr-w25{width:50%}.gr-w20{width:40%}.gr-w15{width:30%}.gr-w10{width:20%}
+
+/* Carte récapitulative : sobre, jamais plus imposante que les avis */
+.gr-sum{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 0;text-align:center;color:#3c4043}
+.gr-sum-name{margin-bottom:18px;font-size:20px;font-weight:700;line-height:1.2;color:#292929}
+.gr-stars-lg{width:180px;height:35px;background-size:180px 35px}
+.gr-stars-lg>span{background-size:180px 35px}
+.gr-sum-text{margin:10px 0 0;font-size:15px;line-height:1.4}
+.gr-sum-text strong{font-weight:700}
+.gr-gw{display:block;width:106px;height:auto;margin-top:16px}
+
+/* Carrousel : défilement natif au doigt, flèches à partir de 760 px.
+   Pas de scroll-behavior:smooth ici : le calage initial animé compterait comme un défilement
+   et Chrome arrêterait de mesurer le LCP. Le défilement doux est fait par le JS des flèches. */
+.gr-carousel{position:relative;min-width:0}
+.gr-track{display:flex;gap:14px;margin:0;padding:2px 2px 6px;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:2px;scrollbar-width:none;overscroll-behavior-x:contain}
+.gr-track::-webkit-scrollbar{display:none}
+.gr-track:focus-visible{outline:2px solid #1a73e8;outline-offset:2px;border-radius:14px}
+.gr-card{flex:0 0 auto;width:min(340px,87%);scroll-snap-align:start;display:flex;flex-direction:column;padding:16px 18px;background:#f5f5f5;border:1px solid #e8e1da;border-radius:14px;color:#3c4043}
+.gr-head{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+.gr-av{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;font:500 15px/1 Arial,sans-serif;color:#fff}
+.gr-c0{background:#1a73e8}.gr-c1{background:#c5221f}.gr-c2{background:#137333}.gr-c3{background:#8430ce}.gr-c4{background:#00695c}.gr-c5{background:#5f6368}
+.gr-name{flex:1 1 auto;min-width:0;font-size:15px;font-weight:700;line-height:1.25;color:#202124;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gr-rate{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.gr-date{font-size:13px;color:#5f6368}
+.gr-text{margin:0;font-size:15px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.gr-text.gr-open{display:block;-webkit-line-clamp:unset;overflow:visible}
+.gr-more{align-self:flex-start;min-height:24px;margin-top:6px;padding:0;border:0;background:none;font:500 14px/24px var(--gr-font);color:#5f6368;cursor:pointer;visibility:hidden}
+.gr-more.gr-on{visibility:visible}
+.gr-more:hover{text-decoration:underline}
+.gr-nav{display:none}
+
+@media (min-width:760px){
+  .gr{flex-direction:row;align-items:center;gap:18px}
+  .gr-sum{flex:0 0 240px}
+  .gr-sum-name{margin-bottom:20px;font-size:23px}
+  .gr-stars-lg{width:205px;height:40px;background-size:205px 40px}
+  .gr-stars-lg>span{background-size:205px 40px}
+  .gr-sum-text{margin-top:11px;font-size:16px}
+  .gr-gw{width:120px;margin-top:20px}
+  .gr-carousel{flex:1 1 auto;padding:0 22px}
+  .gr-track{gap:16px}
+  .gr-card{width:340px}
+  .gr-nav{position:absolute;top:50%;z-index:1;display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin-top:-20px;padding:0;border:1px solid #dadce0;border-radius:50%;background:#fff;color:#3c4043;cursor:pointer;box-shadow:0 1px 2px rgba(60,64,67,.15)}
+  .gr-nav:disabled{opacity:.35;cursor:default}
+  .gr-prev{left:0}.gr-next{right:0}
+}
+
+/* Note Google du hero (remplace l'ancien widget) */
+.trustpilot-hero-div{width:auto}
+.gr-hero{display:inline-flex;align-items:center;gap:8px;padding:8px 0;font-family:Roboto,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.2;color:#fff;white-space:nowrap;text-decoration:none}
+.gr-hero-note{font-weight:700}
+.gr-hero-count{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:767px){.trustpilot-hero-div{margin-bottom:44px}}
