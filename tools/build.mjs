@@ -12,12 +12,14 @@
 //  4. Images locales : width/height ajoutés quand ils manquent (réserve la place, évite le CLS).
 //  5. JavaScript : src/js/site.js intégré en fin de page.
 //  6. HTML : indentation retirée.
+// Avant tout : les avis Google de src/data/avis.json sont écrits dans la page (tools/avis.mjs).
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PurgeCSS } from 'purgecss';
 import { transform } from 'lightningcss';
 import sharp from 'sharp';
+import { lireAvis, renderAvis } from './avis.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const src = (p) => path.join(root, 'src', p);
@@ -25,6 +27,9 @@ const pub = (p) => path.join(root, 'public', p);
 
 let html = await fs.readFile(src('index.html'), 'utf8');
 const js = await fs.readFile(src('js/site.js'), 'utf8');
+
+// ---------- 0. Avis Google ----------
+html = renderAvis(html, await lireAvis());
 
 // ---------- 1. CSS ----------
 const linkRe = /\s*<link href="(css\/[^"]+\.css)" rel="stylesheet" type="text\/css">/g;
@@ -34,10 +39,9 @@ let css = '';
 for (const f of cssFiles) css += (await fs.readFile(src(f), 'utf8')) + '\n';
 html = html.replace(linkRe, '');
 
-// Classes ajoutées par du JavaScript (Webflow, widgets) : à garder même si absentes du HTML.
+// Classes ajoutées par du JavaScript : à garder même si absentes du HTML.
 const safelist = {
   standard: [/^w-mod-/, /^w--/, 'w-nav-overlay', 'w-slider-dot'],
-  deep: [/^review-widget/, /^featurable/],
   greedy: [/data-nav-menu-open/],
 };
 const [purged] = await new PurgeCSS().purge({
@@ -53,8 +57,6 @@ const [purged] = await new PurgeCSS().purge({
 const extraCss = `
 body.body{font-family:"Inter",sans-serif}
 ._40px-icon{object-fit:contain}
-/* Note Google (widget grwapi) dans le hero : place réservée, le widget arrive après l'affichage sans rien décaler (CLS) */
-.trustpilot-hero-div{height:72px;contain:layout;overflow:visible}
 .w-slide{transition:transform .5s ease}
 `;
 
@@ -133,6 +135,11 @@ html = html.replace(
 // Garde-fous : le tracking doit être présent.
 for (const must of ['GTM-56FZQ6QB', '612942.tctm.co/t.js', 'nimbata_number', 'tel:+33423491054', 'utm_ville']) {
   if (!html.includes(must)) throw new Error(`Élément de tracking manquant après build : ${must}`);
+}
+// ... et les avis bien écrits en dur, sans widget externe.
+if (!html.includes('class="gr-card"')) throw new Error('Section avis absente après build');
+for (const banned of ['grwapi.net', 'featurable.com/assets', '{{AVIS_']) {
+  if (html.includes(banned)) throw new Error(`Reste inattendu dans la page : ${banned}`);
 }
 
 await fs.writeFile(pub('index.html'), html);

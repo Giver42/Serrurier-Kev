@@ -28,9 +28,21 @@ puis committer `src/` **et** `public/`.
 - héberge les polices Inter / Lexend en WOFF2 ;
 - génère l'image du hero en AVIF/WebP (1080 et 2048 px) et la précharge ;
 - ajoute `width`/`height` aux images locales ;
-- intègre `src/js/site.js` (slider, vidéos YouTube au clic, widgets d'avis différés) ;
+- écrit les avis Google de `src/data/avis.json` dans la page (section avis + note du hero) ;
+- intègre `src/js/site.js` (slider, vidéos YouTube au clic, carrousel d'avis) ;
 - échoue si GTM, le suivi d'appels ou les liens `tel:` disparaissent.
 
 ## Tracking à ne jamais retirer
 
 GTM-56FZQ6QB (haut du `<head>`), script `612942.tctm.co/t.js`, éléments `.nimbata_number`, liens `tel:+33…`, script `utm_ville`.
+
+## Avis Google
+
+Les avis sont écrits en dur dans la page (aucun widget externe). `src/data/avis.json` est mis à jour
+tous les 2 jours par la tâche GitHub `.github/workflows/avis.yml` (`tools/avis.mjs`, source : API Featurable) :
+
+- rien d'anormal : publication directe sur `main` ;
+- note en baisse, nombre d'avis en baisse ou nouvel avis à moins de 4 étoiles : PR « Avis Google à valider » ;
+- API en panne ou réponse suspecte : la tâche échoue et la page garde les derniers avis valides.
+
+Lancer à la main : onglet Actions > Avis Google > Run workflow.
