@@ -151,8 +151,8 @@ export function ilYa(dateIso, now = Date.now()) {
   return `il y a ${Math.floor(j / 365)} ans`;
 }
 
-const etoiles = (n, label) =>
-  `<span class="gr-stars" role="img" aria-label="${esc(label)}"><span class="gr-w${Math.round(n * 2) * 5}"></span></span>`;
+const etoiles = (n, label, cls = 'gr-stars') =>
+  `<span class="${cls}" role="img" aria-label="${esc(label)}"><span class="gr-w${Math.round(n * 2) * 5}"></span></span>`;
 const logoG = '<svg class="gr-g" width="18" height="18" aria-hidden="true"><use href="#gr-g"></use></svg>';
 const SYMBOLE_G =
   '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gr-g" viewBox="0 0 48 48">' +
@@ -161,6 +161,13 @@ const SYMBOLE_G =
   '<path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>' +
   '<path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>' +
   '</symbol></svg>';
+
+// Logo Google (wordmark) aux couleurs officielles, en SVG intégré : aucune requête, aucune police.
+// Tracé : gilbarbara/logos (CC0), couleurs remplacées par celles de Google.
+const LOGO_GOOGLE =
+  '<svg class="gr-gw" viewBox="0 0 512 168" width="116" height="38" role="img" aria-label="Google">' +
+  '<path fill="#EA4335" d="M496.1,102.7 L510.3,112.1 C505.6,118.9 494.6,130.6 475.6,130.6 C451.9,130.6 434.3,112.3 434.3,89 C434.3,64.2 452.1,47.4 473.6,47.4 C495.2,47.4 505.8,64.5 509.2,73.8 L511.1,78.6 L455.4,101.6 C459.6,110 466.2,114.2 475.6,114.2 C484.9,114.2 491.4,109.6 496.1,102.7 L496.1,102.7 Z M452.4,87.7 L489.6,72.2 C487.5,67 481.4,63.4 474.1,63.4 C464.8,63.4 451.9,71.6 452.4,87.7 L452.4,87.7 Z"/><path fill="#34A853" d="M407.4,4.9 L425.3,4.9 L425.3,126.8 L407.4,126.8 L407.4,4.9 L407.4,4.9 Z"/><path fill="#4285F4" d="M379.1,50.6 L396.4,50.6 L396.4,124.6 C396.4,155.3 378.3,168 356.9,168 C336.7,168 324.6,154.4 320,143.4 L335.9,136.7 C338.8,143.5 345.7,151.6 356.9,151.6 C370.7,151.6 379.1,143 379.1,127.1 L379.1,121.1 L378.5,121.1 C374.4,126.1 366.5,130.6 356.6,130.6 C335.8,130.6 316.7,112.5 316.7,89.1 C316.7,65.6 335.8,47.3 356.6,47.3 C366.5,47.3 374.4,51.7 378.5,56.6 L379.1,56.6 L379.1,50.6 L379.1,50.6 Z M380.4,89.1 C380.4,74.4 370.6,63.7 358.1,63.7 C345.5,63.7 335,74.4 335,89.1 C335,103.6 345.5,114.1 358.1,114.1 C370.6,114.2 380.4,103.6 380.4,89.1 L380.4,89.1 Z"/><path fill="#EA4335" d="M218.2,88.8 C218.2,112.8 199.5,130.4 176.6,130.4 C153.7,130.4 135,112.7 135,88.8 C135,64.7 153.7,47.1 176.6,47.1 C199.5,47.1 218.2,64.7 218.2,88.8 L218.2,88.8 Z M200,88.8 C200,73.8 189.2,63.6 176.6,63.6 C164,63.6 153.2,73.8 153.2,88.8 C153.2,103.6 164,114 176.6,114 C189.2,114 200,103.6 200,88.8 L200,88.8 Z"/><path fill="#FBBC05" d="M309.1,89 C309.1,113 290.4,130.6 267.5,130.6 C244.6,130.6 225.9,113 225.9,89 C225.9,64.9 244.6,47.4 267.5,47.4 C290.4,47.4 309.1,64.8 309.1,89 L309.1,89 Z M290.9,89 C290.9,74 280,63.7 267.4,63.7 C254.8,63.7 244,74 244,89 C244,103.8 254.8,114.2 267.4,114.2 C280.1,114.2 290.9,103.7 290.9,89 L290.9,89 Z"/><path fill="#4285F4" d="M66.6,112.3 C40.5,112.3 20.1,91.3 20.1,65.2 C20.1,39.1 40.5,18 66.6,18 C80.7,18 90.9,23.6 98.5,30.7 L111.1,18.1 C100.5,8 86.3,0.3 66.6,0.3 C30.8,0.3 0.7,29.4 0.7,65.2 C0.7,100.9 30.8,130.1 66.6,130.1 C85.9,130.1 100.5,123.7 111.9,111.9 C123.6,100.2 127.2,83.7 127.2,70.4 C127.2,66.2 126.7,61.9 126.1,58.8 L66.6,58.8 L66.6,76.1 L109,76.1 C107.8,86.9 104.3,94.3 99.3,99.4 C93.2,105.5 83.5,112.3 66.6,112.3 L66.6,112.3 L66.6,112.3 Z"/>' +
+  '</svg>';
 
 function couleurAvatar(nom) {
   let h = 0;
@@ -187,9 +194,10 @@ export function renderAvis(html, d, now = Date.now()) {
   const section = `${SYMBOLE_G}
 <div class="gr">
 <div class="gr-sum">
-<div class="gr-sum-top"><span class="gr-sum-name">KPS Pose Serrurier</span>${logoG}</div>
-<div class="gr-sum-rate"><span class="gr-sum-note">${noteFr(d.note)}</span>${etoiles(d.note, `Note moyenne : ${noteFr(d.note)} sur 5`)}</div>
-<div class="gr-sum-count">${d.total} avis Google</div>
+<div class="gr-sum-name">KPS Pose Serrurier</div>
+${etoiles(d.note, `Note moyenne : ${noteFr(d.note)} sur 5`, 'gr-stars gr-stars-lg')}
+<p class="gr-sum-text">${noteCourte(d.note)} étoiles sur <strong>${d.total} avis</strong></p>
+${LOGO_GOOGLE}
 </div>
 <div class="gr-carousel">
 <button class="gr-nav gr-prev" type="button" aria-label="Avis précédents" disabled><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
