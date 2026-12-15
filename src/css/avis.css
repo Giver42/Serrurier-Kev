@@ -11,7 +11,7 @@
 /* Section avis sur mobile : titre et espacements resserrés pour voir les avis dès l'arrivée */
 #Avis.steps-section{padding-top:36px;padding-bottom:48px}
 #Avis .comment-section-header{margin-bottom:14px}
-#Avis h2{margin:0;font-size:26px;line-height:1.2;text-align:center}
+#Avis h2{margin:0;font-size:28px;line-height:1.2;text-align:center}
 .gr{gap:14px}
 
 /* Carte récapitulative : sobre, jamais plus imposante que les avis */
@@ -42,12 +42,17 @@
 .gr-more{align-self:flex-start;min-height:24px;margin-top:6px;padding:0;border:0;background:none;font:500 14px/24px var(--gr-font);color:#5f6368;cursor:pointer;visibility:hidden}
 .gr-more.gr-on{visibility:visible}
 .gr-more:hover{text-decoration:underline}
-.gr-nav{display:none}
+/* Flèches : sous le carrousel sur mobile (le doigt reste le geste principal), sur les côtés à partir de 760 px */
+.gr-carousel{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
+.gr-track{grid-column:1/-1;grid-row:1}
+.gr-nav{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-top:10px;padding:0;border:1px solid #dadce0;border-radius:50%;background:#fff;color:#3c4043;cursor:pointer;box-shadow:0 1px 2px rgba(60,64,67,.15)}
+.gr-nav:disabled{opacity:.35;cursor:default}
+.gr-prev{grid-row:2;justify-self:end}.gr-next{grid-row:2;justify-self:start}
 
 @media (min-width:760px){
   #Avis.steps-section{padding-top:60px;padding-bottom:60px}
   #Avis .comment-section-header{margin-bottom:20px}
-  #Avis h2{font-size:32px;text-align:left}
+  #Avis h2{font-size:32px}
   .gr{flex-direction:row;align-items:center;gap:18px}
   .gr-sum{flex:0 0 240px}
   .gr-sum-name{margin-bottom:20px;font-size:23px}
@@ -55,11 +60,10 @@
   .gr-stars-lg>span{background-size:205px 40px}
   .gr-sum-text{margin-top:11px;font-size:16px}
   .gr-gw{width:120px;margin-top:20px}
-  .gr-carousel{flex:1 1 auto;padding:0 22px}
+  .gr-carousel{display:block;flex:1 1 auto;padding:0 22px}
   .gr-track{gap:16px}
   .gr-card{width:340px}
-  .gr-nav{position:absolute;top:50%;z-index:1;display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin-top:-20px;padding:0;border:1px solid #dadce0;border-radius:50%;background:#fff;color:#3c4043;cursor:pointer;box-shadow:0 1px 2px rgba(60,64,67,.15)}
-  .gr-nav:disabled{opacity:.35;cursor:default}
+  .gr-nav{position:absolute;top:50%;z-index:1;width:40px;height:40px;margin-top:-20px}
   .gr-prev{left:0}.gr-next{right:0}
 }
 

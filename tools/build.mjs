@@ -59,6 +59,8 @@ body.body{font-family:"Inter",sans-serif}
 ._40px-icon{object-fit:contain}
 /* Webflow remontait la section services de 100 px sur mobile : elle recouvrait le bouton "J'ai besoin d'être dépanné" */
 @media (max-width:479px){.services-section{margin-top:0;padding-top:40px}}
+/* Fond gris très clair : marque le passage de « 5 raisons » (blanc) à « Nos services » */
+.services-section{background-color:#f3f5f9}
 .w-slide{transition:transform .5s ease}
 `;
 

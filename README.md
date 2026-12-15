@@ -46,3 +46,6 @@ tous les 2 jours par la tâche GitHub `.github/workflows/avis.yml` (`tools/avis.
 - API en panne ou réponse suspecte : la tâche échoue et la page garde les derniers avis valides.
 
 Lancer à la main : onglet Actions > Avis Google > Run workflow.
+
+Le bloc récapitulatif (nom, grandes étoiles, « 5 étoiles sur X avis », logo Google) est masqué mais conservé :
+passer `AFFICHER_RESUME` à `true` dans `tools/avis.mjs` pour le réafficher.
