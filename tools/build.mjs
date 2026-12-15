@@ -65,6 +65,8 @@ body.body{font-family:"Inter",sans-serif}
 /* Puces de l'étape 1 (« Appel gratuit ») */
 .work-list{margin:0;padding-left:20px}
 .work-list li{margin-bottom:4px}
+/* Étape 3 raccourcie : la 4e rangée mobile (12rem chez Webflow) laissait un trou avant « Problème réglé » */
+@media (max-width:479px){.work-steps{grid-template-rows:auto 8rem 10rem 7rem auto}}
 `;
 
 const fontFaces = `
