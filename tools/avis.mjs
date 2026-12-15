@@ -190,7 +190,6 @@ export function renderAvis(html, d, now = Date.now()) {
 <div class="gr-sum-top"><span class="gr-sum-name">KPS Pose Serrurier</span>${logoG}</div>
 <div class="gr-sum-rate"><span class="gr-sum-note">${noteFr(d.note)}</span>${etoiles(d.note, `Note moyenne : ${noteFr(d.note)} sur 5`)}</div>
 <div class="gr-sum-count">${d.total} avis Google</div>
-<p class="gr-sum-info">Avis Google récents notés 4 et 5 étoiles, du plus récent au plus ancien.</p>
 </div>
 <div class="gr-carousel">
 <button class="gr-nav gr-prev" type="button" aria-label="Avis précédents" disabled><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
