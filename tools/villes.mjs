@@ -14,10 +14,10 @@ const REMPLACEMENTS = (v) => [
     `<title>Serrurier ${v.ville} (${v.cp}) – 24h/24, en 15 min | KPS Pose</title>\n<meta name="robots" content="noindex">`],
   ['content="Serrurier à Saint-Étienne et environs,',
     `content="Serrurier ${v.a_ville} et environs,`],
-  // Bandeau : la ville est déjà dans le H1, le bandeau dit simplement « Urgence 24h/24 7j/7» (choix de K, 16/12/2026).
+  // Bandeau : la ville est déjà dans le H1, le bandeau dit simplement « 24h/24 - 7j/7 » (choix de K, 16/12/2026).
   // Sans la classe "ville", le script utm_ville ne le modifie pas.
   ['<div class="disponible-text"><span dyn="ville" class="ville">Saint-Étienne &amp; environs</span> (42) 24h/7j</div>',
-    '<div class="disponible-text">Urgence 24h/24 7j/7</div>'],
+    '<div class="disponible-text">24h/24 - 7j/7</div>'],
   ['<h1 class="hero-title text-is-white">Serrurier<br>en 15 min chez vous</h1>',
     `<h1 class="hero-title text-is-white">Serrurier <span class="h1-ville">${v.a_ville}</span><br>en 15 min chez vous</h1>`],
   // Titre un peu plus petit sur mobile : le nom de ville tient sur une ligne et le bouton d'appel reste visible.
