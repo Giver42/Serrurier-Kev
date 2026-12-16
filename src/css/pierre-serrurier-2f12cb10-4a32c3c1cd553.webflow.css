@@ -77,7 +77,7 @@
   --_sizes---button--button-padding-vertical: 1em;
   --_sizes---button--button-padding-horizontal: 1.5em;
   --_colors---button--button-primary-border: transparent;
-  --_colors---core-accent-color--accent-primary: #ff3a20;
+  --_colors---core-accent-color--accent-primary: #db3219;
   --_colors---button--button-primary-border-hover: transparent;
   --_colors---core-accent-color--accent-primary-hover: #ff705d;
   --_colors---button--button-primary-text: var(--_colors---text-color--text-on-accent-primary);
@@ -143,7 +143,7 @@
   --_colors---text-color--text-accent-on-primary: #f34f48;
   --_sizes---spacing--0-25x: .25rem;
   --_colors---border-color--border-accent: var(--_colors---core-accent-color--accent-primary);
-  --_colors---core-color-tint--accent-primary-a20: #ff3a2033;
+  --_colors---core-color-tint--accent-primary-a20: #db321933;
   --_sizes---tag--tag-padding-horizontal: var(--_sizes---spacing--0-5x);
   --_sizes---tag--tag-radius: .25rem;
   --_typography---tag--tag-size: .75rem;
@@ -167,14 +167,14 @@
   --_colors---nav-link--nav-link-inverse: var(--_colors---text-color--text-inverse-primary);
   --_colors---text-color--text-secondary: var(--_colors---core-color-tint--neutral-inverse-a60);
   --_colors---card--card-primary-bg: var(--_colors---background-color--bg-primary);
-  --_colors---core-color-tint--accent-primary-a90: #ff3a20e6;
-  --_colors---core-color-tint--accent-primary-a80: #ff3a20cc;
-  --_colors---core-color-tint--accent-primary-a70: #ff3a20b3;
-  --_colors---core-color-tint--accent-primary-a60: #ff3a2099;
-  --_colors---core-color-tint--accent-primary-a50: #ff3a2080;
-  --_colors---core-color-tint--accent-primary-a40: #ff3a2066;
-  --_colors---core-color-tint--accent-primary-a30: #ff3a204d;
-  --_colors---core-color-tint--accent-primary-a10: #ff3a201a;
+  --_colors---core-color-tint--accent-primary-a90: #db3219e6;
+  --_colors---core-color-tint--accent-primary-a80: #db3219cc;
+  --_colors---core-color-tint--accent-primary-a70: #db3219b3;
+  --_colors---core-color-tint--accent-primary-a60: #db321999;
+  --_colors---core-color-tint--accent-primary-a50: #db321980;
+  --_colors---core-color-tint--accent-primary-a40: #db321966;
+  --_colors---core-color-tint--accent-primary-a30: #db32194d;
+  --_colors---core-color-tint--accent-primary-a10: #db32191a;
   --_colors---core-color-tint--accent-secondary-a90: transparent;
   --_colors---core-color-tint--accent-secondary-a80: transparent;
   --_colors---core-color-tint--accent-secondary-a70: transparent;
@@ -211,13 +211,13 @@
   --_colors---core-neutral-color--neutral-secondary: #292929;
   --_sizes---gap--xxl-gap: var(--_sizes---spacing--6x);
   --_interactions---ix--ix-card-change-width: 50%;
-  --_colors---text-color--text-accent-on-inverse: #ff3a20;
+  --_colors---text-color--text-accent-on-inverse: #db3219;
   --_colors---button--button-secondary-bg: transparent;
   --_colors---nav-link--nav-link-primary: var(--_colors---text-color--text-primary);
   --background-blue: #1666cd;
   --bg: #ebf2ff;
   --_colors---text-color--text-accent-on-primary-hover: #f34f4899;
-  --_colors---text-color--text-accent-on-inverse-hover: #ff3a2099;
+  --_colors---text-color--text-accent-on-inverse-hover: #db321999;
   --_colors---text-color--text-on-overlay: var(--_colors---core-neutral-color--neutral-inverse);
   --_colors---border-color--border-inverse-primary: var(--_colors---core-color-tint--neutral-primary-a20);
   --_colors---border-color--border-inverse-secondary: var(--_colors---core-color-tint--neutral-primary-a10);
@@ -5052,7 +5052,7 @@
 
 .a-sup {
   text-align: center;
-  background-color: #ff3a20;
+  background-color: #db3219;
   width: 100%;
 }
 
@@ -5571,7 +5571,7 @@
 }
 
 .icon-2 {
-  color: #2176ff;
+  color: #1a6cf0;
   flex: none;
   align-self: center;
   width: 40px;
@@ -5655,7 +5655,7 @@
 }
 
 .text_align-center.blue-text {
-  color: #2176ff;
+  color: #1a6cf0;
 }
 
 .text_align-center.blue-text.price {
@@ -5671,7 +5671,7 @@
 }
 
 ._40px-icon.red {
-  color: #ff3a20;
+  color: #db3219;
 }
 
 .h3-trustpilot {
@@ -6350,9 +6350,9 @@
 .contact-button {
   grid-column-gap: 12px;
   grid-row-gap: 12px;
-  color: #ff3a20;
+  color: #db3219;
   background-color: #fff;
-  border: 1px solid #ff3a20;
+  border: 1px solid #db3219;
   border-radius: 42px;
   justify-content: center;
   align-items: center;
@@ -6364,7 +6364,7 @@
 
 .contact-button:hover {
   color: #fff;
-  background-color: #ff3a20;
+  background-color: #db3219;
   border-color: #fff;
 }
 
@@ -6456,7 +6456,7 @@
   grid-column-gap: 12px;
   grid-row-gap: 12px;
   color: #fff;
-  background-color: #2176ff;
+  background-color: #1a6cf0;
   border-radius: 200px;
   justify-content: center;
   align-items: center;
@@ -6470,9 +6470,9 @@
 }
 
 .service-button:hover {
-  color: #2176ff;
+  color: #1a6cf0;
   background-color: #fff;
-  border: 1px solid #2176ff;
+  border: 1px solid #1a6cf0;
 }
 
 .contact-text {
@@ -6685,7 +6685,7 @@
   grid-column-gap: 20px;
   grid-row-gap: 20px;
   background-color: #fff;
-  border-top: 3px solid #2176ff;
+  border-top: 3px solid #1a6cf0;
   border-radius: 12px;
   flex-flow: column;
   justify-content: flex-start;
@@ -6698,7 +6698,7 @@
 }
 
 .check {
-  background-color: #2176ff;
+  background-color: #1a6cf0;
   border-radius: 200px;
   justify-content: center;
   align-items: center;
@@ -6726,8 +6726,8 @@
   grid-column-gap: 12px;
   grid-row-gap: 12px;
   color: #fff;
-  background-color: #2176ff;
-  border: 1px solid #2176ff;
+  background-color: #1a6cf0;
+  border: 1px solid #1a6cf0;
   border-radius: 42px;
   justify-content: center;
   align-items: center;
@@ -6744,7 +6744,7 @@
 }
 
 .price-center.blue-text {
-  color: #2176ff;
+  color: #1a6cf0;
 }
 
 .price-center.blue-text.price {
@@ -6816,7 +6816,7 @@
 
 .cto-container {
   z-index: 2147483647;
-  background-color: #ff3a20;
+  background-color: #db3219;
   flex-flow: column;
   justify-content: flex-start;
   align-items: center;
@@ -6882,7 +6882,7 @@
 .hero-section {
   z-index: 0;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 146px), 0 100%);
-  background-image: linear-gradient(75deg, #001333 25%, #001333b3 52%, #0000 65%), url('../images/Paul3.jpeg');
+  background-image: linear-gradient(75deg, #001333 25%, #001333b3 52%, #0000 65%), image-set(url('../images/hero/paul3-2048.avif') type('image/avif'), url('../images/hero/paul3-2048.webp') type('image/webp'));
   background-position: 0 0, 100% 0;
   background-size: auto, contain;
   width: 100%;
@@ -6986,7 +6986,7 @@
   grid-column-gap: 12px;
   grid-row-gap: 12px;
   color: #fff;
-  background-color: #ff3a20;
+  background-color: #db3219;
   border-radius: 200px;
   justify-content: center;
   align-items: center;
@@ -7055,7 +7055,7 @@
 }
 
 .nav-link-3:hover {
-  color: #2176ff;
+  color: #1a6cf0;
   transform: scale(1.1);
 }
 
@@ -7123,7 +7123,7 @@
 }
 
 .service-icon {
-  background-color: #2176ff;
+  background-color: #1a6cf0;
   border-radius: 12px;
   width: 64px;
   height: 64px;
@@ -7156,7 +7156,7 @@
 }
 
 .nav-link-4:hover {
-  color: #2176ff;
+  color: #1a6cf0;
   transform: scale(1.1);
 }
 
@@ -7168,7 +7168,7 @@
   grid-column-gap: 12px;
   grid-row-gap: 12px;
   color: #fff;
-  background-color: #ff3a20;
+  background-color: #db3219;
   border-radius: 200px;
   justify-content: center;
   align-items: center;
@@ -7779,7 +7779,7 @@
 
   .hero-section {
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - 42px), 0 100%);
-    background-image: linear-gradient(360deg, #001333 30%, #0000 70% 100%, #0000), url('../images/Paul3.jpeg');
+    background-image: linear-gradient(360deg, #001333 30%, #0000 70% 100%, #0000), image-set(url('../images/hero/paul3-2048.avif') type('image/avif'), url('../images/hero/paul3-2048.webp') type('image/webp'));
     background-position: 0 0, 50% 0;
     background-repeat: repeat, no-repeat;
     background-size: auto, cover;
@@ -8459,7 +8459,7 @@
   }
 
   .hero-section {
-    background-image: linear-gradient(360deg, #001333 62%, #001333b3 70%, #0000 80% 100%, #0000), url('../images/Paul3.jpeg');
+    background-image: linear-gradient(360deg, #001333 62%, #001333b3 70%, #0000 80% 100%, #0000), image-set(url('../images/hero/paul3-1080.avif') type('image/avif'), url('../images/hero/paul3-1080.webp') type('image/webp'));
     background-position: 0 0, 50% -40%;
     background-repeat: repeat, no-repeat;
     background-size: auto, contain;
@@ -8613,7 +8613,7 @@
 
   .mobile-cta-bar {
     z-index: 999;
-    background-color: #ff3a20;
+    background-color: #db3219;
     width: 100%;
     padding-bottom: 1.5vh;
     display: block;
@@ -9539,7 +9539,7 @@
   }
 
   .hero-section {
-    background-image: linear-gradient(360deg, #001333 70% 70%, #001333b3 80%, #0000 90% 100%, #0000), url('../images/Paul3.jpeg');
+    background-image: linear-gradient(360deg, #001333 70% 70%, #001333b3 80%, #0000 90% 100%, #0000), image-set(url('../images/hero/paul3-1080.avif') type('image/avif'), url('../images/hero/paul3-1080.webp') type('image/webp'));
     background-position: 0 0, 50% -5%;
     background-repeat: repeat, no-repeat;
     background-size: auto, contain;
