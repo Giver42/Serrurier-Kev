@@ -24,8 +24,8 @@ const REMPLACEMENTS = (v) => [
   ['</head>', `<style>.h1-ville{white-space:nowrap}@media screen and (max-width:479px){.hero-title.text-is-white{font-size:24px;line-height:34px}}</style>\n</head>`],
   ['<h2 class="text_align-center">Nos services principaux</h2>',
     `<h2 class="text_align-center">Nos services ${v.a_ville}</h2>`],
-  ['<h3 class="heading-5">Chez vous en 15 min</h3>',
-    `<h3 class="heading-5">Chez vous ${v.a_ville} en 15 min</h3>`],
+  ['<h3 class="heading-5">Chez vous en 15&nbsp;min</h3>',
+    `<h3 class="heading-5">Chez vous ${v.a_ville} en 15&nbsp;min</h3>`],
 ];
 
 // Les chemins relatifs (images/, fonts/) deviennent ../ puisque la page est un niveau plus bas.
