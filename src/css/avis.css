@@ -34,7 +34,7 @@
 .gr-head{display:flex;align-items:center;gap:11px;margin-bottom:12px}
 .gr-av{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;font:500 15px/1 Arial,sans-serif;color:#fff}
 .gr-c0{background:#1a73e8}.gr-c1{background:#c5221f}.gr-c2{background:#137333}.gr-c3{background:#8430ce}.gr-c4{background:#00695c}.gr-c5{background:#5f6368}
-.gr-name{flex:1 1 auto;min-width:0;font-size:15px;font-weight:700;line-height:1.25;color:#202124;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gr-name{flex:1 1 auto;min-width:0;font-size:15px;font-weight:700;line-height:1.25;color:#202124;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:14px}
 .gr-rate{display:flex;align-items:center;gap:8px;margin-bottom:10px}
 .gr-date{font-size:13px;color:#5f6368}
 .gr-text{margin:0;font-size:15px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -71,5 +71,7 @@
 .trustpilot-hero-div{width:auto}
 .gr-hero{display:inline-flex;align-items:center;gap:8px;padding:8px 0;font-family:Roboto,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.2;color:#fff;white-space:nowrap;text-decoration:none}
 .gr-hero-note{font-weight:700}
+/* Même note sous le titre de la section avis, version fond clair */
+.gr-note{display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;line-height:1.2;color:#3c4043;white-space:nowrap;margin-bottom:14px}
 .gr-hero-count{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:767px){.trustpilot-hero-div{margin-bottom:44px}}

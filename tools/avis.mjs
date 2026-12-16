@@ -204,7 +204,11 @@ export function renderAvis(html, d, now = Date.now()) {
     })
     .join('\n');
 
+  // Même note que le hero, sous le titre de la section (pas de lien : on est déjà dans la section).
+  const note = `<div class="gr-note">${logoG}<span class="gr-hero-note">${noteFr(d.note)}</span>${etoiles(d.note, `Note Google : ${noteFr(d.note)} sur 5`)}<span>${d.total} avis Google</span></div>`;
+
   const section = `${SYMBOLE_G}
+${note}
 <div class="gr">
 ${AFFICHER_RESUME ? renderResume(d) : ''}
 <div class="gr-carousel">
