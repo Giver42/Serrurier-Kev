@@ -24,7 +24,7 @@ import { fileURLToPath } from 'node:url';
 
 const WIDGET_ID = '857a1d72-cb51-4b70-b9e1-afdf95f3f786';
 const API_URL = `https://api.featurable.com/v1/widgets/${WIDGET_ID}`;
-const NB_AVIS_AFFICHES = 12;
+const NB_AVIS_AFFICHES = 24;
 const NOTE_MIN_AFFICHEE = 4; // même réglage que l'ancien widget (4 et 5 étoiles)
 const MAX_OCTETS_REPONSE = 2_000_000;
 
@@ -204,7 +204,11 @@ export function renderAvis(html, d, now = Date.now()) {
     })
     .join('\n');
 
+  // Même note que le hero, sous le titre de la section (pas de lien : on est déjà dans la section).
+  const note = `<div class="gr-note">${logoG}<span class="gr-hero-note">${noteFr(d.note)}</span>${etoiles(d.note, `Note Google : ${noteFr(d.note)} sur 5`)}<span>${d.total} avis Google</span></div>`;
+
   const section = `${SYMBOLE_G}
+${note}
 <div class="gr">
 ${AFFICHER_RESUME ? renderResume(d) : ''}
 <div class="gr-carousel">

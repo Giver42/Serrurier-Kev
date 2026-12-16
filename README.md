@@ -32,6 +32,17 @@ puis committer `src/` **et** `public/`.
 - intègre `src/js/site.js` (slider, vidéos YouTube au clic, carrousel d'avis) ;
 - échoue si GTM, le suivi d'appels ou les liens `tel:` disparaissent.
 
+## Pages ville
+
+`src/data/villes.json` liste les villes. À chaque `npm run build`, `tools/villes.mjs` crée
+`public/serrurier-<slug>/index.html` à partir de la page principale générée : seuls le title, la meta
+description, le bandeau, le H1, le titre « Nos services » et l'étape 2 prennent le nom de la ville, et une
+balise `<meta name="robots" content="noindex">` est ajoutée. Tout le reste (textes, avis, design, tracking)
+suit automatiquement la page principale. Si un des textes repris change dans `src/index.html`, le build
+s'arrête avec un message : mettre à jour la liste `REMPLACEMENTS` de `tools/villes.mjs`.
+
+Ajouter une ville : une ligne dans `src/data/villes.json`, puis `npm run build`.
+
 ## Tracking à ne jamais retirer
 
 GTM-56FZQ6QB (haut du `<head>`), script `612942.tctm.co/t.js`, éléments `.nimbata_number`, liens `tel:+33…`, script `utm_ville`.

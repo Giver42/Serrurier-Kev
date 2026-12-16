@@ -1,0 +1,8 @@
+{
+  "_note": "Une fiche par ville : la page public/serrurier-<slug>/ est générée par tools/build.mjs à partir de la page validée (src/index.html). a_ville gère l'article (« à Firminy », « au Chambon-Feugerolles »). Délai : 15 min partout pour l'instant (décision K, 16/12/2026), déjà écrit dans src/index.html.",
+  "villes": [
+    { "slug": "saint-etienne", "ville": "Saint-Étienne", "a_ville": "à Saint-Étienne", "cp": "42000", "dep": "42" },
+    { "slug": "firminy", "ville": "Firminy", "a_ville": "à Firminy", "cp": "42700", "dep": "42" },
+    { "slug": "saint-chamond", "ville": "Saint-Chamond", "a_ville": "à Saint-Chamond", "cp": "42400", "dep": "42" }
+  ]
+}

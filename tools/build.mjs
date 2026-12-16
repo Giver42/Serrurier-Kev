@@ -12,6 +12,7 @@
 //  4. Images locales : width/height ajoutés quand ils manquent (réserve la place, évite le CLS).
 //  5. JavaScript : src/js/site.js intégré en fin de page.
 //  6. HTML : indentation retirée.
+//  7. Pages ville : public/serrurier-<slug>/ dérivées de la page (tools/villes.mjs).
 // Avant tout : les avis Google de src/data/avis.json sont écrits dans la page (tools/avis.mjs).
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -20,6 +21,7 @@ import { PurgeCSS } from 'purgecss';
 import { transform } from 'lightningcss';
 import sharp from 'sharp';
 import { lireAvis, renderAvis } from './avis.mjs';
+import { genererVilles } from './villes.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const src = (p) => path.join(root, 'src', p);
@@ -62,6 +64,11 @@ body.body{font-family:"Inter",sans-serif}
 /* Fond gris très clair : marque le passage de « 5 raisons » (blanc) à « Nos services » */
 .services-section{background-color:#f3f5f9}
 .w-slide{transition:transform .5s ease}
+/* Puces de l'étape 1 (« Appel gratuit ») */
+.work-list{margin:0;padding-left:20px}
+.work-list li{margin-bottom:4px}
+/* Étape 3 raccourcie : la 4e rangée mobile (12rem chez Webflow) laissait un trou avant « Problème réglé » */
+@media (max-width:479px){.work-steps{grid-template-rows:auto 8rem 10rem 7rem auto}}
 `;
 
 const fontFaces = `
@@ -148,3 +155,6 @@ for (const banned of ['grwapi.net', 'featurable.com/assets', '{{AVIS_']) {
 
 await fs.writeFile(pub('index.html'), html);
 console.log(`public/index.html : ${(html.length / 1024).toFixed(1)} Ko (dont CSS intégré ${(inlineCss.length / 1024).toFixed(1)} Ko)`);
+
+// ---------- 7. Pages ville (src/data/villes.json) ----------
+await genererVilles(root, html);
