@@ -1,0 +1,155 @@
+/* Modèle des landing pages ville KPS Pose.
+   Mobile d'abord, puis une seule rupture à 992px (ordinateur).
+   Ce fichier est minifié et inséré en ligne dans chaque page par build.mjs :
+   aucune feuille de style externe, donc rien ne bloque l'affichage. */
+
+@font-face{font-family:Inter;font-style:normal;font-weight:200 700;font-display:swap;
+  src:url(/lp/fonts/inter-var-fr.woff2) format("woff2")}
+/* Inter réduite aux caractères du français (34 Ko au lieu de 48). */
+/* Police de secours calée sur les mesures d'Inter : le texte ne bouge pas quand Inter arrive (CLS). */
+@font-face{font-family:"Inter Fallback";src:local("Arial"),local("Helvetica"),local("Liberation Sans");
+  ascent-override:90.2%;descent-override:22.48%;line-gap-override:0%;size-adjust:107.4%}
+
+:root{
+  --navy:#001333;--ink:#071f2a;--brand:#002566;
+  --red:#ff3a20;          /* fond des boutons d'appel (texte blanc en grand et gras) */
+  --red-text:#d92a10;     /* rouge pour du texte sur fond blanc (contraste AA) */
+  --blue:#1a66e0;         /* bleu légèrement assombri : texte blanc lisible (AA) */
+  --sky:#ebf2ff;--grey:#686879;--paper:#f5f7fa;
+  --nav-h:50px;--cta-h:76px
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--nav-h)}
+body{margin:0;font:400 16px/1.3 Inter,"Inter Fallback",sans-serif;color:var(--ink);background:#fff;padding-bottom:var(--cta-h)}
+img,svg{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}
+h2{font-size:32px;line-height:36px;font-weight:700;margin:20px 0 10px}
+h3{font-size:24px;line-height:30px;font-weight:700;margin:20px 0 10px}
+p{margin-bottom:10px}
+a{color:inherit}
+.wrap{max-width:1328px;margin:0 auto;padding:0 30px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Barre du haut */
+.nav{position:fixed;top:0;left:0;right:0;z-index:400;height:var(--nav-h);background:#fff;box-shadow:0 0 8px 2px rgba(0,0,0,.1)}
+.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--brand);font-size:17px;font-weight:600}
+.brand img{width:40px;height:23px}
+.nav-claim{display:none}
+.contact-button{display:flex;align-items:center;justify-content:center;gap:12px;width:44px;height:44px;border-radius:42px;color:var(--red-text);background:#fff;text-decoration:none}
+.contact-button svg{width:24px;height:24px;flex:none}
+.contact-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Hero */
+.hero{position:relative;margin-top:var(--nav-h);background:var(--navy);color:#fff;overflow:hidden;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 42px),0 100%)}
+.hero-img{position:absolute;top:0;left:0;width:100%;height:230px}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(0,19,51,0) 90px,rgba(0,19,51,.7) 170px,var(--navy) 230px)}
+.hero .wrap{position:relative;z-index:2;padding:150px 24px 64px}
+.badge{display:inline-flex;padding:8px 16px;border-radius:42px;background:var(--blue);font-size:16px;line-height:18px}
+.hero h1{margin:16px 0 0;font-size:26px;line-height:34px;font-weight:700;color:#ebf2ff}
+.hero-list{list-style:none;margin:16px 0 24px;padding:0;display:grid;gap:8px}
+.hero-list li{display:flex;gap:16px;align-items:flex-start;font-size:15.2px;line-height:22px}
+.hero-list svg{width:24px;height:24px;flex:none}
+.cta{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 32px;border-radius:200px;background:var(--red);color:#fff;
+  font-size:19px;font-weight:700;line-height:1;text-decoration:none}
+.cta svg{width:32px;height:10px;flex:none}
+.reasons .cta{justify-content:center;text-align:center;line-height:1.15;padding:8px 24px}
+.review-hero{min-height:48px;margin-top:20px}
+
+/* Assurances */
+.insurers{padding:6px 30px 10px;overflow:hidden}
+.insurers p{margin:10px 0 0;line-height:20px}
+.marquee{overflow:hidden;margin-top:8px}
+.marquee-track{display:flex;width:max-content;animation:defile 40s linear infinite}
+.marquee-track img{height:56px;width:auto;margin:8px 22px;object-fit:contain}
+@keyframes defile{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none;flex-wrap:wrap;width:auto}.marquee-track [aria-hidden]{display:none}}
+
+/* Sections */
+.section{padding:60px 0}
+.sky{background:var(--sky)}
+.subtitle{font-size:24px;line-height:32px;font-weight:200}
+.reviews{padding:60px 0 80px}
+.reviews-widget{min-height:320px;margin-top:24px}
+
+.reasons h2{margin-bottom:60px}
+.reasons-grid{display:grid;gap:48px 20px}
+.reason-head{display:flex;align-items:center;gap:24px}
+.num{font-size:56px;line-height:76px}
+.reason-head img{width:40px;height:40px}
+.reasons .cta{margin-top:8px;justify-self:start}
+
+.services h2,.works h2{text-align:center}
+.services-grid{display:grid;gap:48px 30px;margin-top:60px;justify-items:center}
+.service{display:flex;flex-direction:column;gap:20px;width:100%;max-width:400px;padding:30px;border-top:3px solid var(--blue);border-radius:12px;background:#fff;box-shadow:0 0 15px rgba(0,0,0,.05)}
+.service-icon{width:64px;height:64px;padding:16px;border-radius:12px;background:var(--blue)}
+.service h3{margin:0}
+.service p{margin:0}
+.service-buttons{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:auto}
+.price{font-weight:700;color:var(--blue)}
+.service-button{display:inline-flex;align-items:center;min-height:48px;padding:0 32px;border-radius:200px;background:var(--blue);color:#fff;text-decoration:none}
+
+.works .lead{text-align:center}
+.works-grid{display:grid;gap:40px;margin-top:60px}
+.works-img{display:none}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{position:relative;padding:0 0 32px 60px}
+.steps li::before{content:"";position:absolute;left:16px;top:64px;bottom:0;border-left:2px dashed var(--blue)}
+.steps li:last-child::before{display:none}
+.step-num{display:block;font-size:18px;line-height:24px;font-weight:200;color:var(--grey)}
+.check{position:absolute;left:0;top:30px;width:34px;height:34px;padding:10px 8px;border-radius:50%;background:var(--blue)}
+.steps h3{margin-top:6px}
+
+.zone p{max-width:760px}
+
+/* Pied de page */
+.footer{background:var(--paper);padding:50px 15px 30px;font-size:14px}
+.footer .wrap{display:grid;gap:30px;justify-items:center;text-align:center}
+.footer img{width:100px;height:57px}
+.footer-title{font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}
+.footer a{color:#1a1b1f}
+.button-footer{display:none}
+
+/* Bandeau d'appel fixe (mobile) */
+.cto-container{position:fixed;left:0;right:0;bottom:0;z-index:300;height:var(--cta-h);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--red);color:#fff;text-decoration:none;text-align:center;font-weight:700}
+.cto-num{font-size:22px;line-height:30px;font-weight:700}
+.cto-sub{font-size:19px;line-height:24px;font-weight:700;font-style:italic}
+
+/* Ordinateur */
+@media (min-width:992px){
+  :root{--nav-h:66px}
+  body{padding-bottom:0}
+  .nav .wrap{padding:0 30px}
+  .nav-claim{display:flex;flex-direction:column;gap:2px;margin-left:24px;padding-left:24px;border-left:1px solid #d9dde3;font-size:12px;line-height:17px;color:var(--grey)}
+  .nav-claim strong{display:flex;gap:4px;align-items:center;color:var(--grey)}
+  .nav-left{display:flex;align-items:center}
+  .contact-button{width:auto;height:48px;padding:10px 24px;border:1px solid var(--red-text);font-size:19px;font-weight:700}
+  .contact-text{position:static;width:auto;height:auto;clip:auto}
+  .hero{min-height:760px;clip-path:polygon(0 0,100% 0,100% calc(100% - 146px),0 100%)}
+  .hero-img{height:100%}
+  .hero-img img{object-position:70% 30%}
+  .hero::before{background:linear-gradient(75deg,var(--navy) 25%,rgba(0,19,51,.7) 52%,rgba(0,19,51,0) 65%)}
+  .hero .wrap{padding:56px 46px 200px}
+  .hero h1{margin-top:20px;line-height:44px}
+  .hero-list{margin:20px 0 32px}
+  .hero h1{font-size:40px}
+  .hero-list li{font-size:17.6px;line-height:25px;align-items:center}
+  .hero-list svg{width:32px;height:32px}
+  .cta{font-size:20px}
+  .insurers{position:relative;z-index:3;margin:-120px 0 0 auto;max-width:700px;padding:0 72px 10px 0;text-align:right}
+  .reviews{padding:60px 0 40px}
+  .subtitle{font-size:32px;line-height:43px}
+  .reasons-grid{grid-template-columns:repeat(3,1fr)}
+  .num{font-size:80px;line-height:108px}
+  .reason-head img{width:64px;height:64px}
+  .reasons .cta{align-self:center;justify-self:center}
+  .services-grid{grid-template-columns:repeat(3,1fr);align-items:stretch}
+  .works-grid{grid-template-columns:1fr 1fr;align-items:center}
+  .works-img{display:block;justify-self:center;width:333px;height:500px;object-fit:cover;border-radius:12px}
+  .footer .wrap{grid-template-columns:auto auto auto;justify-content:space-around;justify-items:start;text-align:left}
+  .cto-container{display:none}
+}

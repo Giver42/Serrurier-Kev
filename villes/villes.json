@@ -1,0 +1,35 @@
+{
+  "_note": "Une fiche par ville. slug = fin de l'URL (/serrurier-<slug>/). a_ville / de_ville gèrent les articles (au Chambon, du Chambon). delai en minutes : 15 partout pour l'instant (décision K du 16/12/2026), à ajuster ville par ville. voisines : à valider par K.",
+  "villes": [
+    {
+      "slug": "saint-etienne",
+      "ville": "Saint-Étienne",
+      "a_ville": "à Saint-Étienne",
+      "de_ville": "de Saint-Étienne",
+      "cp": "42000",
+      "dep": "42",
+      "delai": "15",
+      "voisines": "Villars, Saint-Priest-en-Jarez, La Talaudière, Saint-Jean-Bonnefonds, Saint-Genest-Lerpt, Roche-la-Molière"
+    },
+    {
+      "slug": "firminy",
+      "ville": "Firminy",
+      "a_ville": "à Firminy",
+      "de_ville": "de Firminy",
+      "cp": "42700",
+      "dep": "42",
+      "delai": "15",
+      "voisines": "Unieux, Fraisses, Le Chambon-Feugerolles, Roche-la-Molière, Saint-Paul-en-Cornillon"
+    },
+    {
+      "slug": "saint-chamond",
+      "ville": "Saint-Chamond",
+      "a_ville": "à Saint-Chamond",
+      "de_ville": "de Saint-Chamond",
+      "cp": "42400",
+      "dep": "42",
+      "delai": "15",
+      "voisines": "L'Horme, Saint-Martin-la-Plaine, Lorette, La Valla-en-Gier, Saint-Jean-Bonnefonds"
+    }
+  ]
+}
