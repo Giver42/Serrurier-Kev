@@ -21,7 +21,8 @@ const REMPLACEMENTS = (v) => [
   ['<h1 class="hero-title text-is-white">Serrurier<br>en 15 min chez vous</h1>',
     `<h1 class="hero-title text-is-white">Serrurier <span class="h1-ville">${v.a_ville}</span><br>en 15 min chez vous</h1>`],
   // Titre un peu plus petit sur mobile : le nom de ville tient sur une ligne et le bouton d'appel reste visible.
-  ['</head>', `<style>.h1-ville{white-space:nowrap}@media screen and (max-width:479px){.hero-title.text-is-white{font-size:24px;line-height:34px}}</style>\n</head>`],
+  // Noms très longs (« à Saint-Just-Saint-Rambert ») : 21 px pour tenir sur un écran de 360 px.
+  ['</head>', `<style>.h1-ville{white-space:nowrap}@media screen and (max-width:479px){.hero-title.text-is-white{${v.a_ville.length > 24 ? 'font-size:21px;line-height:30px' : 'font-size:24px;line-height:34px'}}}</style>\n</head>`],
   ['<h2 class="text_align-center">Nos services principaux</h2>',
     `<h2 class="text_align-center">Nos services ${v.a_ville}</h2>`],
   ['<h3 class="heading-5">Chez vous en 15&nbsp;min</h3>',

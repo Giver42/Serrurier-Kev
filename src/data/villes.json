@@ -3,6 +3,31 @@
   "villes": [
     { "slug": "saint-etienne", "ville": "Saint-Étienne", "a_ville": "à Saint-Étienne", "cp": "42000", "dep": "42" },
     { "slug": "firminy", "ville": "Firminy", "a_ville": "à Firminy", "cp": "42700", "dep": "42" },
-    { "slug": "saint-chamond", "ville": "Saint-Chamond", "a_ville": "à Saint-Chamond", "cp": "42400", "dep": "42" }
+    { "slug": "saint-chamond", "ville": "Saint-Chamond", "a_ville": "à Saint-Chamond", "cp": "42400", "dep": "42" },
+    { "slug": "yssingeaux", "ville": "Yssingeaux", "a_ville": "à Yssingeaux", "cp": "43200", "dep": "43" },
+    { "slug": "roche-la-moliere", "ville": "Roche-la-Molière", "a_ville": "à Roche-la-Molière", "cp": "42230", "dep": "42" },
+    { "slug": "bas-en-basset", "ville": "Bas-en-Basset", "a_ville": "à Bas-en-Basset", "cp": "43210", "dep": "43" },
+    { "slug": "veauche", "ville": "Veauche", "a_ville": "à Veauche", "cp": "42340", "dep": "42" },
+    { "slug": "sury-le-comtal", "ville": "Sury-le-Comtal", "a_ville": "à Sury-le-Comtal", "cp": "42450", "dep": "42" },
+    { "slug": "unieux", "ville": "Unieux", "a_ville": "à Unieux", "cp": "42240", "dep": "42" },
+    { "slug": "beauzac", "ville": "Beauzac", "a_ville": "à Beauzac", "cp": "43590", "dep": "43" },
+    { "slug": "sorbiers", "ville": "Sorbiers", "a_ville": "à Sorbiers", "cp": "42290", "dep": "42" },
+    { "slug": "saint-genest-lerpt", "ville": "Saint-Genest-Lerpt", "a_ville": "à Saint-Genest-Lerpt", "cp": "42530", "dep": "42" },
+    { "slug": "aurec-sur-loire", "ville": "Aurec-sur-Loire", "a_ville": "à Aurec-sur-Loire", "cp": "43110", "dep": "43" },
+    { "slug": "la-ricamarie", "ville": "La Ricamarie", "a_ville": "à La Ricamarie", "cp": "42150", "dep": "42" },
+    { "slug": "saint-cyprien", "ville": "Saint-Cyprien", "a_ville": "à Saint-Cyprien", "cp": "42160", "dep": "42" },
+    { "slug": "saint-priest-en-jarez", "ville": "Saint-Priest-en-Jarez", "a_ville": "à Saint-Priest-en-Jarez", "cp": "42270", "dep": "42" },
+    { "slug": "le-chambon-feugerolles", "ville": "Le Chambon-Feugerolles", "a_ville": "au Chambon-Feugerolles", "cp": "42500", "dep": "42" },
+    { "slug": "montbrison", "ville": "Montbrison", "a_ville": "à Montbrison", "cp": "42600", "dep": "42" },
+    { "slug": "rive-de-gier", "ville": "Rive-de-Gier", "a_ville": "à Rive-de-Gier", "cp": "42800", "dep": "42" },
+    { "slug": "monistrol-sur-loire", "ville": "Monistrol-sur-Loire", "a_ville": "à Monistrol-sur-Loire", "cp": "43120", "dep": "43" },
+    { "slug": "la-talaudiere", "ville": "La Talaudière", "a_ville": "à La Talaudière", "cp": "42350", "dep": "42" },
+    { "slug": "saint-just-saint-rambert", "ville": "Saint-Just-Saint-Rambert", "a_ville": "à Saint-Just-Saint-Rambert", "cp": "42170", "dep": "42" },
+    { "slug": "andrezieux-boutheon", "ville": "Andrézieux-Bouthéon", "a_ville": "à Andrézieux-Bouthéon", "cp": "42160", "dep": "42" },
+    { "slug": "saint-galmier", "ville": "Saint-Galmier", "a_ville": "à Saint-Galmier", "cp": "42330", "dep": "42" },
+    { "slug": "la-fouillouse", "ville": "La Fouillouse", "a_ville": "à La Fouillouse", "cp": "42480", "dep": "42" },
+    { "slug": "l-horme", "ville": "L'Horme", "a_ville": "à L'Horme", "cp": "42152", "dep": "42" },
+    { "slug": "l-etrat", "ville": "L'Étrat", "a_ville": "à L'Étrat", "cp": "42580", "dep": "42" },
+    { "slug": "saint-didier-en-velay", "ville": "Saint-Didier-en-Velay", "a_ville": "à Saint-Didier-en-Velay", "cp": "43140", "dep": "43" }
   ]
 }
