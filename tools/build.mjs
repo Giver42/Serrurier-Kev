@@ -9,7 +9,7 @@
 //     Inter est préchargée.
 //  3. Image du hero : versions AVIF/WebP générées depuis public/images/Paul3.jpeg et
 //     préchargées (c'est l'élément LCP).
-//  3b. Logos des assurances réduits à 2× leur taille d'affichage.
+//  3b. Logos des assurances réduits à 2× leur taille d'affichage, chargés après la page.
 //  4. Images locales : width/height ajoutés quand ils manquent (réserve la place, évite le CLS).
 //  5. JavaScript : src/js/site.js intégré en fin de page.
 //  6. HTML : indentation retirée.
@@ -130,7 +130,7 @@ html = html.replace('<!-- BUILD:HEAD -->', head);
 
 // ---------- 3b. Logos des assurances ----------
 // Affichés en 98×72 px au plus, mais fournis jusqu'à 900 px de large : réduits à 2× la taille
-// affichée (netteté sur écran Retina). Ils se chargent pendant le hero, 44 → ~15 Ko.
+// affichée (netteté sur écran Retina) : 44 → 29 Ko.
 await fs.rm(pub('images/logos'), { recursive: true, force: true });
 await fs.mkdir(pub('images/logos'), { recursive: true });
 const logosFaits = new Map();
@@ -142,7 +142,12 @@ for (const m of [...html.matchAll(/<img src="(images\/[^"]+)"([^>]*class="brand-
     logosFaits.set(source, nom);
   }
 }
-for (const [source, nom] of logosFaits) html = html.replaceAll(`<img src="${source}"`, `<img src="${nom}"`);
+// Chargés juste après la page (data-src, voir src/js/site.js) : ils ne prennent plus de bande
+// passante à l'image du hero. Dimensions fixées ici pour réserver leur place (pas de CLS).
+for (const [source, nom] of logosFaits) {
+  const { width, height } = await sharp(pub(nom)).metadata();
+  html = html.replaceAll(`<img src="${source}"`, `<img width="${width}" height="${height}" data-src="${nom}"`);
+}
 
 // ---------- 4. Dimensions des images locales ----------
 const imgRe = /<img\b[^>]*>/g;
