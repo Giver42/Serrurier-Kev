@@ -96,3 +96,9 @@
   var idle = function () { ('requestIdleCallback' in window) ? requestIdleCallback(initAvis, { timeout: 2000 }) : setTimeout(initAvis, 200); };
   if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle);
 })();
+
+// Logos des assurances : chargés une fois la page chargée (image du hero comprise),
+// pour laisser toute la bande passante à l'image du hero (LCP).
+addEventListener('load', function () {
+  document.querySelectorAll('img[data-src]').forEach(function (img) { img.src = img.dataset.src; });
+});

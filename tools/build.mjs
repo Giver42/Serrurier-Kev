@@ -5,10 +5,11 @@
 // Étapes :
 //  1. CSS : les 3 feuilles Webflow de src/css sont fusionnées, le CSS inutilisé est retiré
 //     (PurgeCSS), puis le reste est minifié (Lightning CSS) et intégré dans le <head>.
-//  2. Polices : Inter et Lexend (WOFF2 variables, alphabet latin) copiées dans public/fonts
-//     et préchargées.
+//  2. Polices : Inter (allégée, voir étape 2) et Lexend, WOFF2 variables, dans public/fonts ;
+//     Inter est préchargée.
 //  3. Image du hero : versions AVIF/WebP générées depuis public/images/Paul3.jpeg et
 //     préchargées (c'est l'élément LCP).
+//  3b. Logos des assurances réduits à 2× leur taille d'affichage, chargés après la page.
 //  4. Images locales : width/height ajoutés quand ils manquent (réserve la place, évite le CLS).
 //  5. JavaScript : src/js/site.js intégré en fin de page.
 //  6. HTML : indentation retirée.
@@ -20,6 +21,7 @@ import { fileURLToPath } from 'node:url';
 import { PurgeCSS } from 'purgecss';
 import { transform } from 'lightningcss';
 import sharp from 'sharp';
+import subsetFont from 'subset-font';
 import { lireAvis, renderAvis } from './avis.mjs';
 import { genererVilles } from './villes.mjs';
 
@@ -72,7 +74,7 @@ body.body{font-family:"Inter",sans-serif}
 `;
 
 const fontFaces = `
-@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:200 700;font-display:swap;src:url(fonts/inter-latin-wght-normal.woff2) format("woff2")}
 @font-face{font-family:"Lexend";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/lexend-latin-wght-normal.woff2) format("woff2")}
 `;
 
@@ -91,8 +93,23 @@ const fonts = [
   ['@fontsource-variable/inter/files/inter-latin-wght-normal.woff2', 'inter-latin-wght-normal.woff2'],
   ['@fontsource-variable/lexend/files/lexend-latin-wght-normal.woff2', 'lexend-latin-wght-normal.woff2'],
 ];
+// Inter est allégée (48 → 32 Ko) : alphabet latin et ponctuation française seulement,
+// graisses 200 à 700 (celles de la page), fonctions typographiques de base. Elle se télécharge
+// en même temps que l'image du hero : moins elle pèse, plus l'image arrive tôt (LCP).
+let caracteres = '';
+for (let c = 0x20; c < 0x7f; c++) caracteres += String.fromCharCode(c);
+for (let c = 0xa0; c < 0x100; c++) caracteres += String.fromCharCode(c);
+caracteres += 'ŒœŸ‑–—‘’‚“”„…•‹›€™\u202f\u2009';
 for (const [from, to] of fonts) {
-  await fs.copyFile(path.join(root, 'tools/node_modules', from), pub('fonts/' + to));
+  const brut = await fs.readFile(path.join(root, 'tools/node_modules', from));
+  const fichier = to.startsWith('inter')
+    ? await subsetFont(brut, caracteres, {
+        targetFormat: 'woff2',
+        variationAxes: { wght: { min: 200, max: 700 } },
+        keepFeatures: ['kern', 'liga', 'calt', 'ccmp', 'locl', 'mark', 'mkmk'],
+      })
+    : brut;
+  await fs.writeFile(pub('fonts/' + to), fichier);
 }
 
 // ---------- 3. Image du hero ----------
@@ -110,6 +127,27 @@ const head = `<!--  Image du hero (élément LCP) : chargée en priorité, jamai
 <style>${inlineCss}</style>`;
 if (!html.includes('<!-- BUILD:HEAD -->')) throw new Error('Repère BUILD:HEAD manquant');
 html = html.replace('<!-- BUILD:HEAD -->', head);
+
+// ---------- 3b. Logos des assurances ----------
+// Affichés en 98×72 px au plus, mais fournis jusqu'à 900 px de large : réduits à 2× la taille
+// affichée (netteté sur écran Retina) : 44 → 29 Ko.
+await fs.rm(pub('images/logos'), { recursive: true, force: true });
+await fs.mkdir(pub('images/logos'), { recursive: true });
+const logosFaits = new Map();
+for (const m of [...html.matchAll(/<img src="(images\/[^"]+)"([^>]*class="brand-image")/g)]) {
+  const source = m[1];
+  if (!logosFaits.has(source)) {
+    const nom = 'images/logos/' + path.basename(decodeURI(source)).replace(/\.[a-z]+$/i, '.avif');
+    await sharp(pub(decodeURI(source))).resize({ width: 196, height: 144, fit: 'inside', withoutEnlargement: true }).avif({ quality: 60 }).toFile(pub(nom));
+    logosFaits.set(source, nom);
+  }
+}
+// Chargés juste après la page (data-src, voir src/js/site.js) : ils ne prennent plus de bande
+// passante à l'image du hero. Dimensions fixées ici pour réserver leur place (pas de CLS).
+for (const [source, nom] of logosFaits) {
+  const { width, height } = await sharp(pub(nom)).metadata();
+  html = html.replaceAll(`<img src="${source}"`, `<img width="${width}" height="${height}" data-src="${nom}"`);
+}
 
 // ---------- 4. Dimensions des images locales ----------
 const imgRe = /<img\b[^>]*>/g;
