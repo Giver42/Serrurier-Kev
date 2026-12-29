@@ -14,6 +14,7 @@
 //  5. JavaScript : src/js/site.js intégré en fin de page.
 //  6. HTML : indentation retirée.
 //  7. Pages ville : public/serrurier-<slug>/ dérivées de la page (tools/villes.mjs).
+//  8. Pages de proximité : public/serrurier-a-proximite/ etc. (tools/proximite.mjs).
 // Avant tout : les avis Google de src/data/avis.json sont écrits dans la page (tools/avis.mjs).
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -24,6 +25,7 @@ import sharp from 'sharp';
 import subsetFont from 'subset-font';
 import { lireAvis, renderAvis } from './avis.mjs';
 import { genererVilles } from './villes.mjs';
+import { genererProximite } from './proximite.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const src = (p) => path.join(root, 'src', p);
@@ -196,3 +198,6 @@ console.log(`public/index.html : ${(html.length / 1024).toFixed(1)} Ko (dont CSS
 
 // ---------- 7. Pages ville (src/data/villes.json) ----------
 await genererVilles(root, html);
+
+// ---------- 8. Pages de proximité (src/data/proximite.json) ----------
+await genererProximite(root, html);

@@ -6,7 +6,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-const echappe = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export const echappe = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // [texte exact dans la page principale, texte dans la page ville]
 const REMPLACEMENTS = (v) => [
@@ -30,7 +30,7 @@ const REMPLACEMENTS = (v) => [
 ];
 
 // Les chemins relatifs (images/, fonts/) deviennent ../ puisque la page est un niveau plus bas.
-const cheminsRelatifs = (html) => html
+export const cheminsRelatifs = (html) => html
   .replace(/(["(])(images|fonts)\//g, '$1../$2/')          // src="…, href="…, url(…, image-set("…
   .replace(/(srcset="[^"]*,\s*)(images)\//g, '$1../$2/');  // 2e entrée d'un srcset
 
@@ -41,21 +41,28 @@ export async function genererVilles(root, pageHtml) {
       if (!v[c]) throw new Error(`villes.json : champ « ${c} » manquant (${v.slug || '?'})`);
     }
     const e = Object.fromEntries(Object.entries(v).map(([k, x]) => [k, echappe(x)]));
-    let html = pageHtml;
-    for (const [avant, apres] of REMPLACEMENTS(e)) {
-      const n = html.split(avant).length - 1;
-      if (n !== 1) throw new Error(`Page ${v.slug} : « ${avant} » trouvé ${n} fois au lieu d'une. Mettre à jour tools/villes.mjs.`);
-      html = html.replace(avant, () => apres);
-    }
-    html = cheminsRelatifs(html);
-    const reste = html.match(/["(,]\s*(?:images|fonts)\//);
-    if (reste) throw new Error(`Page ${v.slug} : chemin relatif non corrigé (${reste[0]})`);
-    for (const must of ['GTM-56FZQ6QB', '612942.tctm.co/t.js', 'nimbata_number', 'tel:+33423491054', 'name="robots" content="noindex"']) {
-      if (!html.includes(must)) throw new Error(`Page ${v.slug} : élément manquant ${must}`);
-    }
-    const dossier = path.join(root, 'public', `serrurier-${v.slug}`);
-    await fs.mkdir(dossier, { recursive: true });
-    await fs.writeFile(path.join(dossier, 'index.html'), html);
-    console.log(`public/serrurier-${v.slug}/index.html : ${(html.length / 1024).toFixed(1)} Ko`);
+    await ecrirePage(root, pageHtml, REMPLACEMENTS(e), `serrurier-${v.slug}`);
   }
+}
+
+// Écrit public/<dossier>/index.html : applique les remplacements (chacun doit être trouvé une seule fois),
+// corrige les chemins relatifs et vérifie que le tracking et le noindex sont bien là.
+// Utilisé aussi par les pages de proximité (tools/proximite.mjs).
+export async function ecrirePage(root, pageHtml, remplacements, dossierPage) {
+  let html = pageHtml;
+  for (const [avant, apres] of remplacements) {
+    const n = html.split(avant).length - 1;
+    if (n !== 1) throw new Error(`Page ${dossierPage} : « ${avant} » trouvé ${n} fois au lieu d'une. Mettre à jour tools/villes.mjs ou tools/proximite.mjs.`);
+    html = html.replace(avant, () => apres);
+  }
+  html = cheminsRelatifs(html);
+  const reste = html.match(/["(,]\s*(?:images|fonts)\//);
+  if (reste) throw new Error(`Page ${dossierPage} : chemin relatif non corrigé (${reste[0]})`);
+  for (const must of ['GTM-56FZQ6QB', '612942.tctm.co/t.js', 'nimbata_number', 'tel:+33423491054', 'name="robots" content="noindex"']) {
+    if (!html.includes(must)) throw new Error(`Page ${dossierPage} : élément manquant ${must}`);
+  }
+  const dossier = path.join(root, 'public', dossierPage);
+  await fs.mkdir(dossier, { recursive: true });
+  await fs.writeFile(path.join(dossier, 'index.html'), html);
+  console.log(`public/${dossierPage}/index.html : ${(html.length / 1024).toFixed(1)} Ko`);
 }
