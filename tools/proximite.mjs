@@ -13,12 +13,12 @@ const REMPLACEMENTS = (p) => [
     `<title>${p.titre} – Firminy, 24h/24 en 15 min | KPS Pose</title>\n<meta name="robots" content="noindex">`],
   ['content="Serrurier à Saint-Étienne et environs,',
     `content="Serrurier ${p.terme}, à Firminy et alentours,`],
-  // Bandeau : la zone de K-Proche est Firminy et 5 km autour. On garde la classe "ville" :
-  // si une annonce passe utm_ville, le script la remplace comme sur la page principale.
-  ['<span dyn="ville" class="ville">Saint-Étienne &amp; environs</span>',
-    '<span dyn="ville" class="ville">Firminy &amp; alentours</span>'],
+  // Bandeau : la zone de K-Proche est Firminy et 5 km autour. Texte choisi par K (29/12/2026).
+  // Sans la classe "ville", le script utm_ville ne le modifie pas.
+  ['<div class="disponible-text"><span dyn="ville" class="ville">Saint-Étienne &amp; environs</span> (42) 24h/7j</div>',
+    '<div class="disponible-text">Basé à Firminy (42)</div>'],
   ['<h1 class="hero-title text-is-white">Serrurier<br>en 15 min chez vous</h1>',
-    `<h1 class="hero-title text-is-white">Serrurier <span class="h1-ville">${p.h1}</span><br>${p.h1_fin}</h1>`],
+    `<h1 class="hero-title text-is-white">Serrurier <span class="h1-ville">${p.h1},</span><br>${p.h1_fin}</h1>`],
   // Même réglage mobile que les pages ville : le terme tient sur une ligne, le bouton d'appel reste visible.
   ['</head>', '<style>.h1-ville{white-space:nowrap}@media screen and (max-width:479px){.hero-title.text-is-white{font-size:24px;line-height:34px}}</style>\n</head>'],
   ['<h2 class="text_align-center">Nos services principaux</h2>',

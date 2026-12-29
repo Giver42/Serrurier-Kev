@@ -1,8 +1,8 @@
 {
-  "_note": "Une fiche par terme de proximité (campagne K-Proche, zone de 5 km autour de Firminy) : la page public/<slug>/ est générée par tools/build.mjs à partir de la page validée (src/index.html), comme les pages ville. Le terme exact de la recherche est dans le title ; le H1 parle au visiteur (« autour de vous »). Textes proposés le 29/12/2026, à valider par K.",
+  "_note": "Une fiche par terme de proximité (campagne K-Proche, zone de 5 km autour de Firminy) : la page public/<slug>/ est générée par tools/build.mjs à partir de la page validée (src/index.html), comme les pages ville. Le terme exact de la recherche est dans le title ; le H1 parle au visiteur (« autour de vous »). Textes et bandeau « Basé à Firminy (42) » choisis par K le 29/12/2026.",
   "pages": [
-    { "slug": "serrurier-a-proximite", "terme": "à proximité", "titre": "Serrurier à proximité", "h1": "à proximité", "h1_fin": "en 15 min chez vous", "services": "Nos services à proximité" },
-    { "slug": "serrurier-autour-de-moi", "terme": "autour de vous", "titre": "Serrurier autour de moi", "h1": "autour de vous", "h1_fin": "en 15 min chez vous", "services": "Nos services autour de vous" },
-    { "slug": "serrurier-pres-de-moi", "terme": "près de chez vous", "titre": "Serrurier près de moi", "h1": "près de chez vous", "h1_fin": "en 15 min", "services": "Nos services près de chez vous" }
+    {"slug": "serrurier-a-proximite", "terme": "à proximité", "titre": "Serrurier à proximité", "h1": "à proximité", "h1_fin": "en 15 min chez vous", "services": "Nos services à proximité"},
+    {"slug": "serrurier-autour-de-moi", "terme": "autour de vous", "titre": "Serrurier autour de moi", "h1": "autour de vous", "h1_fin": "à moins de 15 min", "services": "Nos services autour de vous"},
+    {"slug": "serrurier-pres-de-moi", "terme": "près de chez vous", "titre": "Serrurier près de moi", "h1": "près de chez vous", "h1_fin": "à moins de 15 min", "services": "Nos services près de chez vous"}
   ]
 }
