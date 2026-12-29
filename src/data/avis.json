@@ -1,11 +1,18 @@
 {
   "source": "Featurable, widget 857a1d72-cb51-4b70-b9e1-afdf95f3f786 (fiche Google KPS Pose Serrurier)",
-  "miseAJour": "2026-12-17T10:58:28.053Z",
+  "miseAJour": "2026-12-29T12:34:21.846Z",
   "placeId": "ChIJIbzH3z2w9UcRmyvqwlevjJA",
   "note": 5,
-  "total": 246,
+  "total": 247,
   "idsSousQuatre": [],
   "avis": [
+    {
+      "id": "AbFvOqkO6IVLzThoE_jUptY5AEUP3JI-3OuSZ8JM4w0Fc9mxTNP847OhlGmwO4TiXyCgDfoKBbxC5Q",
+      "nom": "B.A",
+      "note": 5,
+      "date": "2026-12-28T13:58:13.911698Z",
+      "texte": "Merci pour le professionnalisme\n\n(Translated by Google)\nThank you for your professionalism."
+    },
     {
       "id": "AbFvOqma6CQHf9_uFNeOHZTspb0sMkSDm1BW-0eX-dxB-qOxRaFaVYPC2fZq39oKBxLhnXL11hcbjA",
       "nom": "Romain Fernandes",
@@ -166,13 +173,6 @@
       "note": 5,
       "date": "2026-07-06T18:30:15.950271Z",
       "texte": "Un service au TOP!!\nRapide, efficace… un dimanche soir à 22h30 je ne peux rentrer dans mon domicile car je découvre ma serrure forcée.\nL’intervention de Monsieur a été très réconfortante , ce qui est toujours très appréciable dans ces moments là.\nIntervention aussi rapide, efficace et de qualité le lendemain pour remplacer l’intégralité de la serrure.\nJe recommande +++++\n\n(Translated by Google)\nTop-notch service!!\nFast and efficient… one Sunday evening at 10:30 PM, I couldn't get into my home because I discovered my lock had been forced.\nThe gentleman's intervention was very reassuring, which is always greatly appreciated in these situations. The next day, he provided equally quick, efficient, and high-quality service to replace the entire lock.\nI highly recommend them!"
-    },
-    {
-      "id": "AbFvOqkeFDW6AgVooH8Hpm8kY8gajCVvn8KqmZr_Y_RvRS1fp83khdKCnWK6BVpozxLvelluxlj8",
-      "nom": "Julien Ollier",
-      "note": 5,
-      "date": "2026-06-25T14:03:58.220035Z",
-      "texte": "Serrurier rapide et efficace ! Je recommande à 100%\n\n(Translated by Google)\nFast and efficient locksmith! I recommend them 100%!"
     }
   ]
 }
