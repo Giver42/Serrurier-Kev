@@ -1,11 +1,25 @@
 {
   "source": "Featurable, widget 857a1d72-cb51-4b70-b9e1-afdf95f3f786 (fiche Google KPS Pose Serrurier)",
-  "miseAJour": "2026-12-29T12:34:21.846Z",
+  "miseAJour": "2027-01-01T12:50:26.053Z",
   "placeId": "ChIJIbzH3z2w9UcRmyvqwlevjJA",
   "note": 5,
-  "total": 247,
+  "total": 249,
   "idsSousQuatre": [],
   "avis": [
+    {
+      "id": "AbFvOqmIDI6-mqR6IdIvf2vaZw2TUBo0qNooPERp3YmiyQo4zGa_ndg_vTHE33WkN86EEhg_l0Na",
+      "nom": "Kelyan Juan",
+      "note": 5,
+      "date": "2026-12-31T18:58:50.207645Z",
+      "texte": "Un serrurier au top ! Intervention extrêmement rapide, très efficace et professionnelle. Il s’est déplacé en un temps record, même le soir du réveillon du 31 décembre, et a proposé un tarif très abordable et honnête.\n\nUn grand merci pour sa réactivité, son sérieux et son efficacité ! Je recommande les yeux fermés, vous pouvez faire appel à lui en toute confiance !\n\n(Translated by Google)\nA top-notch locksmith! Extremely fast, efficient, and professional service. He arrived in record time, even on New Year's Eve, and offered a very reasonable and fair price.\n\nA huge thank you for his responsiveness, professionalism, and efficiency! I highly recommend him; you can call on him with complete confidence!"
+    },
+    {
+      "id": "AbFvOqnEpJonCs7LG2vNBvMAVErQG5sU9yQIg8KLW9zzt5Y038sdGrRFp7iwcs1JxhY7vJXTkR5Z",
+      "nom": "Lisa Benchikh",
+      "note": 5,
+      "date": "2026-12-30T15:03:39.179013Z",
+      "texte": "Rapide et efficace  !\n\n(Translated by Google)\nQuick and efficient!"
+    },
     {
       "id": "AbFvOqkO6IVLzThoE_jUptY5AEUP3JI-3OuSZ8JM4w0Fc9mxTNP847OhlGmwO4TiXyCgDfoKBbxC5Q",
       "nom": "B.A",
@@ -159,20 +173,6 @@
       "note": 5,
       "date": "2026-07-31T04:33:55.895591Z",
       "texte": "Je recommande KPS sans hésiter et n’hésiterai pas à en parler autour de moi. Il est intervenu très rapidement et a réalisé un travail impeccable. Professionnel, sérieux, à l'écoute et de très bon conseil. Merci encore pour votre efficacité et votre gentillesse !\n\n(Translated by Google)\nI highly recommend KPS and will certainly recommend them to others. They responded very quickly and did an impeccable job. Professional, reliable, attentive, and offered excellent advice. Thank you again for your efficiency and kindness!"
-    },
-    {
-      "id": "AbFvOqnIry6cA2jytE7zTNbR9G1OlxIJccnOt072ecbiSvv6uR8YuIPZiv_-n_nzHTixkrAtNMbBYA",
-      "nom": "Thierry Soulier",
-      "note": 5,
-      "date": "2026-07-09T16:16:26.411285Z",
-      "texte": "Merci a Kevin . travail professionnel, résultat impeccable.\n\n(Translated by Google)\nThanks to Kevin. Professional work, impeccable result."
-    },
-    {
-      "id": "AbFvOqnYVTACwWnzfVaaZJuIFZUEjpJnwnl0JEuxqZARQnCmEwqKt2NZ1Uc3s6K_4-A3FkSSis9qwg",
-      "nom": "Sam",
-      "note": 5,
-      "date": "2026-07-06T18:30:15.950271Z",
-      "texte": "Un service au TOP!!\nRapide, efficace… un dimanche soir à 22h30 je ne peux rentrer dans mon domicile car je découvre ma serrure forcée.\nL’intervention de Monsieur a été très réconfortante , ce qui est toujours très appréciable dans ces moments là.\nIntervention aussi rapide, efficace et de qualité le lendemain pour remplacer l’intégralité de la serrure.\nJe recommande +++++\n\n(Translated by Google)\nTop-notch service!!\nFast and efficient… one Sunday evening at 10:30 PM, I couldn't get into my home because I discovered my lock had been forced.\nThe gentleman's intervention was very reassuring, which is always greatly appreciated in these situations. The next day, he provided equally quick, efficient, and high-quality service to replace the entire lock.\nI highly recommend them!"
     }
   ]
 }
